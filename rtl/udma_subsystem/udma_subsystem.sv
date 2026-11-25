@@ -97,7 +97,8 @@ module udma_subsystem
     output logic                       i2s_slave_ws_oe,
     input  logic                       i2s_slave_sck_i,
     output logic                       i2s_slave_sck_o,
-    output logic                       i2s_slave_sck_oe
+    output logic                       i2s_slave_sck_oe,
+    output logic                       i2s_mclk_o        // MCLK I2S (= periph clk I2S)
 );
 
     localparam DEST_SIZE = 2;
@@ -753,6 +754,8 @@ module udma_subsystem
         .pad_master_ws_i     ( 1'b0                            ),
         .pad_master_ws_o     (                                 ),
         .pad_master_ws_oe    (                                 ),
+
+        .pad_mclk_o          ( i2s_mclk_o                      ),
 
         .cfg_data_i          ( s_periph_data_to                ),
         .cfg_addr_i          ( s_periph_addr                   ),

@@ -122,6 +122,7 @@ module soc_peripherals #(
     input  logic                       i2s_slave_sck_i,
     output logic                       i2s_slave_sck_o,
     output logic                       i2s_slave_sck_oe,
+    output logic                       i2s_mclk_o,
 
     //SPI
     output logic [N_SPI-1:0]           spi_clk_o,
@@ -449,6 +450,7 @@ module soc_peripherals #(
         .i2s_slave_sck_i  ( i2s_slave_sck_i      ),
         .i2s_slave_sck_o  ( i2s_slave_sck_o      ),
         .i2s_slave_sck_oe ( i2s_slave_sck_oe     ),
+        .i2s_mclk_o       ( i2s_mclk_o           ),
 
         .uart_rx_i        ( uart_rx              ),
         .uart_tx_o        ( uart_tx              ),
