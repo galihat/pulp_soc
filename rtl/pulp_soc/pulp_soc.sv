@@ -206,6 +206,9 @@ module pulp_soc import dm::*; #(
     output logic                          i2s_slave_sck_o,
     output logic                          i2s_slave_sck_oe,
     output logic                          i2s_mclk_o,
+    output logic                          i2s_master_sd0_o,
+    output logic                          i2s_master_sck_o,
+    output logic                          i2s_master_ws_o,
 
     output logic [N_SPI-1:0]              spi_clk_o,
     output logic [N_SPI-1:0][3:0]         spi_csn_o,
@@ -631,6 +634,9 @@ module pulp_soc import dm::*; #(
         .i2s_slave_sck_o        ( i2s_slave_sck_o        ),
         .i2s_slave_sck_oe       ( i2s_slave_sck_oe       ),
         .i2s_mclk_o             ( i2s_mclk_o             ),
+        .i2s_master_sd0_o ( i2s_master_sd0_o ),
+        .i2s_master_sck_o ( i2s_master_sck_o ),
+        .i2s_master_ws_o ( i2s_master_ws_o ),
 
          //SPI
         .spi_clk_o              ( spi_clk_o              ),

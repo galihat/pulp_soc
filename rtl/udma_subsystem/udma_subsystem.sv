@@ -98,7 +98,11 @@ module udma_subsystem
     input  logic                       i2s_slave_sck_i,
     output logic                       i2s_slave_sck_o,
     output logic                       i2s_slave_sck_oe,
-    output logic                       i2s_mclk_o        // MCLK I2S (= periph clk I2S)
+    output logic                       i2s_mclk_o,       // MCLK I2S (= periph clk I2S)
+    // I2S TX (master) -> DAC
+    output logic                       i2s_master_sd0_o,
+    output logic                       i2s_master_sck_o,
+    output logic                       i2s_master_ws_o
 );
 
     localparam DEST_SIZE = 2;
@@ -746,13 +750,14 @@ module udma_subsystem
         .pad_slave_ws_o      ( i2s_slave_ws_o                  ),
         .pad_slave_ws_oe     ( i2s_slave_ws_oe                 ),
 
-        .pad_master_sd0_o    (                                 ),
+        // TX master: sebelumnya tidak tersambung ke mana pun.
+        .pad_master_sd0_o    ( i2s_master_sd0_o                ),
         .pad_master_sd1_o    (                                 ),
-        .pad_master_sck_i    (                                 ),
-        .pad_master_sck_o    (                                 ),
+        .pad_master_sck_i    ( 1'b0                            ),
+        .pad_master_sck_o    ( i2s_master_sck_o                ),
         .pad_master_sck_oe   (                                 ),
         .pad_master_ws_i     ( 1'b0                            ),
-        .pad_master_ws_o     (                                 ),
+        .pad_master_ws_o     ( i2s_master_ws_o                 ),
         .pad_master_ws_oe    (                                 ),
 
         .pad_mclk_o          ( i2s_mclk_o                      ),
