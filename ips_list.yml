@@ -69,7 +69,9 @@ jtag_pulp:
   commit: v0.1
   domain: [soc]
 riscv:
-  commit: pulpissimo-v3.4.0
+  commit: i2s-mclk
+  server: https://github.com
+  group:  galihat
   domain: [cluster, soc]
 ibex:
   commit: e65a27e14dda7bb3b09cadc4e9232305fd451cec
@@ -94,7 +96,9 @@ udma/udma_i2c:
   commit: vega_v1.0.0
   domain: [soc]
 udma/udma_i2s:
-  commit: v1.1.0
+  commit: i2s-mclk
+  server: https://github.com
+  group:  galihat
   domain: [soc]
 udma/udma_qspi:
   commit: v1.0.0
